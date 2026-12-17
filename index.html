@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Тест: История России (Дифференцированный зачет)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <div class="header-top">
+        <h1>История России</h1>
+        <span class="badge">51 вопрос</span>
+      </div>
+      <p class="subtitle">Дифференцированный зачет • Критерии: 5 (44–51), 4 (38–43), 3 (30–37)</p>
+    </header>
+
+    <section class="controls-panel" id="controlsPanel">
+      <div class="controls-group">
+        <label class="toggle-item">
+          <input type="checkbox" id="shuffleQuestions" />
+          <span class="toggle-slider"></span>
+          <span class="toggle-label">Перемешать вопросы</span>
+        </label>
+
+        <label class="toggle-item">
+          <input type="checkbox" id="shuffleOptions" checked />
+          <span class="toggle-slider"></span>
+          <span class="toggle-label">Перемешать ответы</span>
+        </label>
+      </div>
+
+      <div class="mode-selector">
+        <span class="mode-title">Проверка ответов:</span>
+        <div class="segmented-control">
+          <button type="button" class="seg-btn active" data-mode="instant" id="modeInstant">Сразу после выбора</button>
+          <button type="button" class="seg-btn" data-mode="end" id="modeEnd">В конце теста</button>
+        </div>
+      </div>
+
+      <div class="actions-row">
+        <button type="button" class="btn btn-secondary" id="restartBtn">Начать заново / Применить</button>
+      </div>
+    </section>
+
+    <div class="progress-bar-wrap">
+      <div class="progress-info">
+        <span id="progressText">Отвечено: 0 из 51</span>
+        <span id="liveScoreText">Верно: 0</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <main id="quizContainer" class="quiz-container"></main>
+
+    <footer class="quiz-footer" id="quizFooter">
+      <button type="button" class="btn btn-primary btn-large" id="finishBtn">Завершить тест и узнать оценку</button>
+    </footer>
+
+    <section class="result-modal hidden" id="resultSection">
+      <div class="result-card">
+        <div class="grade-circle" id="gradeCircle">5</div>
+        <h2 id="gradeTitle">Отлично!</h2>
+        <p class="result-stats" id="resultStats">Вы ответили правильно на 0 из 51 вопросов (0%)</p>
+        <div class="criteria-box">
+          <div><strong>51 – 44 балла:</strong> оценка «5» (отлично)</div>
+          <div><strong>43 – 38 баллов:</strong> оценка «4» (хорошо)</div>
+          <div><strong>37 – 30 баллов:</strong> оценка «3» (удовлетворительно)</div>
+          <div><strong>Менее 30 баллов:</strong> не сдано</div>
+        </div>
+        <div class="result-buttons">
+          <button type="button" class="btn btn-secondary" id="reviewErrorsBtn">Показать только ошибки</button>
+          <button type="button" class="btn btn-primary" id="retryFromResultBtn">Пройти заново</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
